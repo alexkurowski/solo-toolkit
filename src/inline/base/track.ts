@@ -299,7 +299,12 @@ export class TrackWidgetBase implements BaseWidget {
     this.btnEls = [];
     for (let i = 0; i < this.max; i++) {
       const btnEl = this.el.createEl("button");
-      btnEl.style.width = `${this.size}px`;
+	  
+	  if (this.shape === "bars") {
+        btnEl.style.width = `${this.size/2}px`;
+      } else {
+        btnEl.style.width = `${this.size}px`;
+      }
       btnEl.style.height = `${this.size}px`;
       btnEl.classList.add(
         "clickable-icon",
