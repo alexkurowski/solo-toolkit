@@ -32,6 +32,7 @@
     display: inline-block;
     width: 22px;
     height: 22px;
+	padding: 0px;
     border: 2px solid var(--text-normal);
     border-radius: var(--radius-s);
     background-color: transparent;
@@ -66,6 +67,10 @@
 
   .srt-track-circles {
     border-radius: 50%;
+  }
+  
+  .srt-track-bars {
+    width: 11px;
   }
 
   .srt-track-edit {

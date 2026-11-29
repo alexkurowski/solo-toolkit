@@ -4,9 +4,9 @@ import { createMenu, KNOWN_COLORS } from "./shared";
 import { BaseWidget, DomOptions } from "./types";
 
 export const TRACK_REGEX =
-  /^`(sm|lg|s|l)?(b|box|boxes|circle|circles)([|,]#?[\w\d]+)*: ?([+-]?\d+\/)?\d+`$/;
+  /^`(sm|lg|s|l)?(b|box|boxes|circle|circles|bar|bars)([|,]#?[\w\d]+)*: ?([+-]?\d+\/)?\d+`$/;
 export const TRACK_REGEX_G =
-  /`(sm|lg|s|l)?(b|box|boxes|circle|circles)([|,]#?[\w\d]+)*: ?([+-]?\d+\/)?\d+`/g;
+  /`(sm|lg|s|l)?(b|box|boxes|circle|circles|bar|bars)([|,]#?[\w\d]+)*: ?([+-]?\d+\/)?\d+`/g;
 
 const MIN_VALUE = 0;
 const MIN_MAX = 1;
@@ -18,7 +18,7 @@ const SIZE_SMALL = 16;
 const SIZE_LARGE = 38;
 
 export class TrackWidgetBase implements BaseWidget {
-  shape: "boxes" | "circles";
+  shape: "boxes" | "circles" | "bars";
   value: number;
   max: number;
   color: string;
@@ -52,6 +52,8 @@ export class TrackWidgetBase implements BaseWidget {
 
     if ((shape || "").startsWith("c")) {
       this.shape = "circles";
+	} else if ((shape || "").startsWith("ba")) {
+	  this.shape = "bars";
     } else {
       this.shape = "boxes";
     }
@@ -273,6 +275,14 @@ export class TrackWidgetBase implements BaseWidget {
               onChange?.(event);
             },
           },
+		  {
+            title: "Bar",
+            checked: this.shape === "bars",
+            onClick: (event) => {
+              this.shape = "bars";
+              onChange?.(event);
+            },
+          },
         ],
       },
       onFocus ? "-" : undefined,
@@ -289,7 +299,12 @@ export class TrackWidgetBase implements BaseWidget {
     this.btnEls = [];
     for (let i = 0; i < this.max; i++) {
       const btnEl = this.el.createEl("button");
-      btnEl.style.width = `${this.size}px`;
+	  
+	  if (this.shape === "bars") {
+        btnEl.style.width = `${this.size/2}px`;
+      } else {
+        btnEl.style.width = `${this.size}px`;
+      }
       btnEl.style.height = `${this.size}px`;
       btnEl.classList.add(
         "clickable-icon",
